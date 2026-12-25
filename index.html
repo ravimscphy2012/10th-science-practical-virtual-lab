@@ -6,17 +6,10 @@
   <title>அரசு உயர்நிலைப் பள்ளி, பாலவாடி - பத்தாம் வகுப்பு அறிவியல் ஆய்வகம்</title>
   <style>
     :root {
-      --bg-outer: #e6f2fa;
-      --bg-card: #ffffff;
       --navy: #141e46;
       --navy-light: #1e2d6b;
       --accent-teal: #0d7377;
-      --accent-blue: #1d63b8;
       --text-main: #1a202c;
-      --text-muted: #4a5568;
-      --border-soft: #cbd5e1;
-      --success: #15803d;
-      --warning: #b45309;
     }
 
     * {
@@ -43,7 +36,6 @@
       overflow: hidden;
     }
 
-    /* Header Section matching screenshot */
     .lab-header {
       text-align: center;
       padding: 24px 20px 18px;
@@ -81,16 +73,14 @@
       font-weight: 500;
     }
 
-    /* Progress Bar Pill */
     .progress-track-wrap {
       max-width: 580px;
-      margin: 0 auto 18px;
+      margin: 0 auto 8px;
       background: #e2e8f0;
       border: 2px solid #475569;
       border-radius: 999px;
       height: 18px;
       overflow: hidden;
-      position: relative;
     }
 
     .progress-fill {
@@ -101,13 +91,12 @@
     }
 
     .progress-label {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    /* Category Filter Pills */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -143,7 +132,6 @@
       box-shadow: 0 4px 10px rgba(20, 30, 70, 0.25);
     }
 
-    /* Action Toolbar */
     .tool-row {
       display: flex;
       flex-wrap: wrap;
@@ -178,7 +166,6 @@
       transform: translateY(-1px);
     }
 
-    /* Experiment Grid */
     .main-content {
       padding: 22px;
     }
@@ -190,7 +177,7 @@
     }
 
     .exp-card {
-      background: var(--bg-card);
+      background: #ffffff;
       border: 2px solid #cbd5e1;
       border-radius: 14px;
       padding: 16px;
@@ -198,7 +185,6 @@
       flex-direction: column;
       justify-content: space-between;
       transition: all 0.2s ease;
-      position: relative;
     }
 
     .exp-card:hover {
@@ -272,7 +258,6 @@
       background: var(--navy-light);
     }
 
-    /* Interactive Workspace View */
     .workspace {
       display: none;
       background: #ffffff;
@@ -331,7 +316,7 @@
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       padding: 14px;
-      min-height: 210px;
+      min-height: 200px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -396,7 +381,6 @@
       margin-top: 8px;
     }
 
-    /* Modals (Progress & Certificate) */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -463,9 +447,20 @@
       .app-shell { border: none; box-shadow: none; }
     }
   </style>
-🎓 அரசு உயர்நிலைப் பள்ளி, பாலவாடி
-பத்தாம் வகுப்பு அறிவியல் ஆய்வகம்
-அரசு செய்முறை கையேட்டின்படி கருவிகளை நீங்களே எடுத்துப் பொருத்தி, அளவீடுகளைப் பதிவு செய்து, கணக்கீடுகள் மற்றும் முடிவுகளைப் பெறுங்கள்.
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="lab-header">
+    <div class="school-banner">🎓 அரசு உயர்நிலைப் பள்ளி, பாலவாடி</div>
+    <h1 class="lab-title">பத்தாம் வகுப்பு அறிவியல் ஆய்வகம்</h1>
+    <p class="lab-subtitle">
+      அரசு செய்முறை கையேட்டின்படி கருவிகளை நீங்களே எடுத்துப் பொருத்தி, அளவீடுகளைப் பதிவு செய்து, கணக்கீடுகள் மற்றும் முடிவுகளைப் பெறுங்கள்.
+    </p>
+
+    <div class="progress-track-wrap">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
 நிறைவு செய்த செய்முறைகள்: 0 / 14 (0%)
 அனைத்தும் (14)
 ⚡ இயற்பியல் (3)
@@ -522,185 +517,330 @@ catName: 'இயற்பியல்',
 title: '1. திருப்புத் திறன்களின் தத்துவத்தைப் பயன்படுத்தி ஒரு பொருளின் எடையைக் காணல்',
 aim: 'திருப்புத் திறன்களின் தத்துவத்தைப் பயன்படுத்தி கொடுக்கப்பட்ட பொருளின் எடையைக் காணுதல்.',
 conclusion: 'முடிவு: இடஞ்சுழி திருப்புத்திறன் = வலஞ்சுழி திருப்புத்திறன் (W₁ × d₁ = W₂ × d₂) மூலம் பொருளின் எடை துல்லியமாகக் கண்டறியப்பட்டது.',
-renderSim: () => `
-
-
-
-அளவுகோல் சமநிலையில் உள்ளது!
-, controls: 
-தெரிந்த எடை (W₁): 100 g
-W₁ தொலைவு (d₁): 20 cm
-பொருளின் தொலைவு (d₂): 25 cm
-, init: () => calcExp1() }, { id: 2, cat: 'physics', catName: 'இயற்பியல்', title: '2. குவிலென்சின் குவியத்தூரம் காணல்', aim: 'தொலைவுப் பொருள் முறை மற்றும் u-v முறையில் கொடுக்கப்பட்ட குவிலென்சின் குவியத்தூரத்தைக் காணுதல்.', conclusion: 'முடிவு: கொடுக்கப்பட்ட குவிலென்சின் சராசரி குவியத்தூரம் f = uv / (u + v) சூத்திரம் மூலம் கண்டறியப்பட்டது.', renderSim: () => 
-
-
-
-
-, controls: 
-பொருளின் தொலைவு (u): 20 cm
-பிம்பத்தின் தொலைவு (v): 20 cm
-, init: () => calcExp2() }, { id: 3, cat: 'physics', catName: 'இயற்பியல்', title: '3. கம்பியின் மின்தடை எண் காணல்', aim: 'கொடுக்கப்பட்ட கம்பிச் சுருளின் மின்தடை மற்றும் மின்தடை எண்ணைக் காணுதல்.', conclusion: 'முடிவு: ஓம் விதி (R = V/I) மற்றும் ρ = (R × πr²) / L மூலம் கம்பியின் மின்தடை எண் கணக்கிடப்பட்டது.', renderSim: () => 
-🔋 ➔ 🎛️ ➔ 🌀 ➔ ⚡
-மின்சுற்று இணைப்பு தயார் நிலையில் உள்ளது
-, controls: 
-மின்னழுத்த வேறுபாடு (V): 2.0 V
-மின்னோட்டம் (I): 0.5 A
-, init: () => calcExp3() }, { id: 4, cat: 'chemistry', catName: 'வேதியியல்', title: '4. வெப்ப உமிழ் வினை அல்லது வெப்ப கொள்வினை கண்டறிதல்', aim: 'கொடுக்கப்பட்ட உப்பு நீரில் கரையும் போது நிகழ்வது வெப்ப உமிழ் வினையா அல்லது வெப்ப கொள்வினையா எனக் கண்டறிதல்.', conclusion: 'முடிவு: வெப்பநிலை உயர்ந்தால் வெப்ப உமிழ் வினை; வெப்பநிலை குறைந்தால் வெப்ப கொள்வினை என உறுதி செய்யப்பட்டது.', renderSim: () => 
-🧪🌡️
-ஆரம்ப வெப்பநிலை: 28°C
-, controls: 
-மாதிரி உப்பைத் தேர்ந்தெடுக்கவும்:
-மாதிரி A (சோடியம் ஹைட்ராக்சைடு / சுட்ட சுண்ணாம்பு)
-மாதிரி B (அம்மோனியம் குளோரைடு / குளுக்கோஸ்)
-
-
-, init: () => calcExp4() }, { id: 5, cat: 'chemistry', catName: 'வேதியியல்', title: '5. உப்பின் கரைதிறனைக் கண்டறிதல்', aim: 'அறை வெப்பநிலையில் 100 கிராம் நீரில் கொடுக்கப்பட்ட உப்பின் கரைதிறனைக் கண்டறிதல்.', conclusion: 'முடிவு: கரைதிறன் = (கரைபொருளின் நிறை / கரைப்பானின் நிறை) × 100 சூத்திரம் மூலம் கணக்கிடப்பட்டது.', renderSim: () => 
-🥛🧂
-தெவிட்டிய கரைசல் தயாரிப்பு
-, controls: 
-கரைந்த உப்பின் நிறை: 36 g (100 g நீரில்)
-, init: () => calcExp5() }, { id: 6, cat: 'chemistry', catName: 'வேதியியல்', title: '6. உப்பின் நீரேற்றத்தினைக் கண்டறிதல்', aim: 'வெப்பப்படுத்தும் போது ஏற்படும் நிற மாற்றத்தைக் கொண்டு உப்பு நீரேற்றப்பட்டதா அல்லது நீரற்றதா எனக் கண்டறிதல்.', conclusion: 'முடிவு: நீல நிற தாமிர சல்பேட் வெப்பப்படுத்தும் போது வெண்மையாக மாறி நீர் துளிகளை வெளியிடுவதால் இது நீரேற்றப்பட்ட உப்பு ஆகும்.', renderSim: () => 
-
-CuSO₄·5H₂O
-
-நிலை: நீல நிற படிகம் (நீரேற்றப்பட்டது)
-, controls: 
-சோதனை நிலை:
-1. சாதாரண நிலை (வெப்பப்படுத்துவதற்கு முன்)
-2. நன்கு வெப்பப்படுத்திய பின்
-3. குளிர்ந்த பின் சில துளி நீர் சேர்த்தல்
-
-
-, init: () => calcExp6() }, { id: 7, cat: 'chemistry', catName: 'வேதியியல்', title: '7. அமிலம் அல்லது காரம் கண்டறிதல்', aim: 'கொடுக்கப்பட்ட கரைசல் அமிலமா அல்லது காரமா என நிறங்காட்டிகள் மற்றும் சோடியம் கார்பனேட் மூலம் கண்டறிதல்.', conclusion: 'முடிவு: நீல லிட்மஸ் சிவப்பாக மாறி, நுரைத்துப் பொங்குதலுடன் CO₂ வாயு வெளியேறினால் அது அமிலம் ஆகும்.', renderSim: () => 
-🧫🔴
-சோதனைக் கரைசல் தயார்
-, controls: 
-கரைசலைத் தேர்ந்தெடுக்கவும்:
-மாதிரி X (நீர்த்த ஹைட்ரோகுளோரிக் அமிலம்)
-மாதிரி Y (சோடியம் ஹைட்ராக்சைடு காரம்)
-
-
-, init: () => calcExp7() }, { id: 8, cat: 'botany', catName: 'தாவரவியல்', title: '8. ஒளிச்சேர்க்கை - சோதனைக் குழாய் மற்றும் புனல் பரிசோதனை', aim: 'ஒளிச்சேர்க்கையின் போது ஆக்சிஜன் (O₂) வாயு வெளியேறுகிறது என்பதை நிரூபித்தல்.', conclusion: 'முடிவு: சூரிய ஒளியின் அளவு அதிகரிக்கும் போது ஹைட்ரில்லா தாவரத்திலிருந்து ஆக்சிஜன் வாயு குமிழ்கள் வேகமாக வெளியேறுகின்றன.', renderSim: () => 
-☀️ ➔ 🌿🫧🫧
-வெளியேறும் O₂ குமிழ்கள்: 18 / நிமிடம்
-, controls: 
-சூரிய ஒளிச் செறிவு: 60%
-, init: () => calcExp8() }, { id: 9, cat: 'botany', catName: 'தாவரவியல்', title: '9. மலரின் பாகங்கள் (செம்பருத்தி)', aim: 'கொடுக்கப்பட்ட மலரைப் பிரித்து புல்லி வட்டம், அல்லி வட்டம், மகரந்தத்தாள் வட்டம், சூலக வட்டம் ஆகியவற்றை அடையாளம் காணுதல்.', conclusion: 'முடிவு: மலரின் நான்கு முக்கிய வட்டங்களும் அவற்றின் பணிகளும் கண்டறியப்பட்டன.', renderSim: () => 
-🌺
-புல்லி வட்டம் (Calyx): மொட்டு நிலையில் மலரைப் பாதுகாக்கிறது.
-, controls: 
-மலரின் பாகத்தைத் தேர்ந்தெடுக்கவும்:
-1. புல்லி வட்டம் (Calyx)
-2. அல்லி வட்டம் (Corolla)
-3. மகரந்தத்தாள் வட்டம் (Androecium)
-4. சூலக வட்டம் (Gynoecium)
-
-
-, init: () => calcExp9() }, { id: 10, cat: 'botany', catName: 'தாவரவியல்', title: '10. ஓங்குதன்மை விதி (மெண்டலின் ஒருபண்புக் கலப்பு)', aim: 'நிறமுள்ள மணிகள் மூலம் மெண்டலின் ஒருபண்புக் கலப்பு புறத்தோற்ற விகிதம் (3:1) மற்றும் ஜீனாக்க விகிதத்தை (1:2:1) சரிபார்த்தல்.', conclusion: 'முடிவு: F₂ தலைமுறையில் புறத்தோற்ற விகிதம் 3:1 (நெட்டை : குட்டை) என நிரூபிக்கப்பட்டது.', renderSim: () => 
-
-TT (நெட்டை)
-Tt (நெட்டை)
-Tt (நெட்டை)
-tt (குட்டை)
-
-, controls: 
-கலப்பு தலைமுறை:
-F₁ தலைமுறை (TT × tt)
-F₂ தலைமுறை (Tt × Tt)
-
-
-, init: () => calcExp10() }, { id: 11, cat: 'botany', catName: 'தாவரவியல்', title: '11. இருவித்திலைத் தாவரத் தண்டு மற்றும் வேரின் குறுக்குவெட்டுத் தோற்றம்', aim: 'நுண்ணோக்கி நழுவத்தின் மூலம் இருவித்திலைத் தாவரத் தண்டு மற்றும் வேரின் உள்ளமைப்பை அடையாளம் காணுதல்.', conclusion: 'முடிவு: வாஸ்குலார் கற்றைகளின் அமைப்பைக் கொண்டு தண்டு மற்றும் வேர் வேறுபடுத்தி அறியப்பட்டது.', renderSim: () => 
-🔬🌱
-இருவித்திலைத் தண்டு: வாஸ்குலார் கற்றைகள் வளைய வடிவில் அமைந்துள்ளன.
-, controls: 
-நுண்ணோக்கி நழுவம்:
-இருவித்திலைத் தாவரத் தண்டு (Dicot Stem)
-இருவித்திலைத் தாவர வேர் (Dicot Root)
-
-
-, init: () => calcExp11() }, { id: 12, cat: 'zoology', catName: 'விலங்கியல்', title: '12. மனித இதயம் மற்றும் மனித மூளை மாதிரிகள்', aim: 'மனித இதயம் மற்றும் மனித மூளையின் மாதிரிகளை உற்றுநோக்கி அவற்றின் பாகங்களை அடையாளம் காணுதல்.', conclusion: 'முடிவு: மனித இதயத்தின் நான்கு அறைகள் மற்றும் மூளையின் முக்கியப் பாகங்கள் அடையாளம் காணப்பட்டன.', renderSim: () => 
-🫀
-மனித இதயம்: 4 அறைகள் (வலது/இடது ஆரிக்கிள்கள் மற்றும் வென்ட்ரிக்கிள்கள்).
-, controls: 
-மாதிரியைத் தேர்ந்தெடுக்கவும்:
-மனித இதய மாதிரி
-மனித மூளை மாதிரி
-
-
-, init: () => calcExp12() }, { id: 13, cat: 'zoology', catName: 'விலங்கியல்', title: '13. இரத்த அணுக்களை அடையாளம் காணுதல்', aim: 'நுண்ணோக்கி நழுவத்தின் மூலம் இரத்தச் சிவப்பணுக்கள் (RBC), இரத்த வெள்ளையணுக்கள் (WBC) மற்றும் இரத்தத் தட்டுகளை அடையாளம் காணுதல்.', conclusion: 'முடிவு: உட்கரு இல்லாத இருபுறமும் குழிந்த RBC மற்றும் உட்கரு கொண்ட WBC அடையாளம் காணப்பட்டன.', renderSim: () => 
-🩸🔬
-இரத்தச் சிவப்பணுக்கள் (RBC): ஹீமோகுளோபின் கொண்டு ஆக்சிஜனைக் கடத்துகிறது.
-, controls: 
-இரத்த அணு வகை:
-இரத்தச் சிவப்பணுக்கள் (RBC)
-இரத்த வெள்ளையணுக்கள் (WBC)
-இரத்தத் தட்டுகள் (Platelets)
-
-
-, init: () => calcExp13() }, { id: 14, cat: 'zoology', catName: 'விலங்கியல்', title: '14. நாளமில்லாச் சுரப்பிகளை அடையாளம் காணுதல்', aim: 'மனித உடலில் உள்ள நாளமில்லாச் சுரப்பிகளின் அமைவிடம், சுரக்கும் ஹார்மோன்கள் மற்றும் பணிகளை அடையாளம் காணுதல்.', conclusion: 'முடிவு: பிட்யூட்டரி, தைராய்டு, கணையம் மற்றும் அட்ரீனல் சுரப்பிகளின் பணிகள் கண்டறியப்பட்டன.', renderSim: () => 
-🧍‍♂️✨
-தைராய்டு சுரப்பி: கழுத்துப் பகுதியில் உள்ளது; தைராக்சின் ஹார்மோனைச் சுரக்கிறது.
-, controls: 
-நாளமில்லாச் சுரப்பி:
-தைராய்டு சுரப்பி (Thyroid)
-பிட்யூட்டரி சுரப்பி (Pituitary)
-கணையம் - லாங்கர்ஹான் திட்டுகள்
-அட்ரீனல் சுரப்பி (Adrenal)
-
-
-`,
-init: () => calcExp14()
+renderSim: function() {
+return '' +
+'' +
+'' +
+'' +
+'W₁' +
+'' +
+'W₂' +
+'' +
+'அளவுகோல் சமநிலையில் உள்ளது!';
+},
+controls: 'தெரிந்த எடை (W₁): 100 g' +
+'' +
+'W₁ தொலைவு (d₁): 20 cm' +
+'' +
+'பொருளின் தொலைவு (d₂): 25 cm' +
+'',
+init: function() { calcExp1(); }
+},
+{
+id: 2,
+cat: 'physics',
+catName: 'இயற்பியல்',
+title: '2. குவிலென்சின் குவியத்தூரம் காணல்',
+aim: 'தொலைவுப் பொருள் முறை மற்றும் u-v முறையில் கொடுக்கப்பட்ட குவிலென்சின் குவியத்தூரத்தைக் காணுதல்.',
+conclusion: 'முடிவு: கொடுக்கப்பட்ட குவிலென்சின் சராசரி குவியத்தூரம் f = uv / (u + v) சூத்திரம் மூலம் கண்டறியப்பட்டது.',
+renderSim: function() {
+return '' +
+'' +
+'' +
+'' +
+'' +
+'குவிலென்ஸ் (Convex Lens)' +
+'';
+},
+controls: 'பொருளின் தொலைவு (u): 20 cm' +
+'' +
+'பிம்பத்தின் தொலைவு (v): 20 cm' +
+'',
+init: function() { calcExp2(); }
+},
+{
+id: 3,
+cat: 'physics',
+catName: 'இயற்பியல்',
+title: '3. கம்பியின் மின்தடை எண் காணல்',
+aim: 'கொடுக்கப்பட்ட கம்பிச் சுருளின் மின்தடை மற்றும் மின்தடை எண்ணைக் காணுதல்.',
+conclusion: 'முடிவு: ஓம் விதி (R = V/I) மற்றும் ρ = (R × πr²) / L மூலம் கம்பியின் மின்தடை எண் கணக்கிடப்பட்டது.',
+renderSim: function() {
+return '🔋 ➔ 🎛️ ➔ 🌀 ➔ ⚡' +
+'மின்சுற்று இணைப்பு தயார் நிலையில் உள்ளது';
+},
+controls: 'மின்னழுத்த வேறுபாடு (V): 2.0 V' +
+'' +
+'மின்னோட்டம் (I): 0.5 A' +
+'',
+init: function() { calcExp3(); }
+},
+{
+id: 4,
+cat: 'chemistry',
+catName: 'வேதியியல்',
+title: '4. வெப்ப உமிழ் வினை அல்லது வெப்ப கொள்வினை கண்டறிதல்',
+aim: 'கொடுக்கப்பட்ட உப்பு நீரில் கரையும் போது நிகழ்வது வெப்ப உமிழ் வினையா அல்லது வெப்ப கொள்வினையா எனக் கண்டறிதல்.',
+conclusion: 'முடிவு: வெப்பநிலை உயர்ந்தால் வெப்ப உமிழ் வினை; வெப்பநிலை குறைந்தால் வெப்ப கொள்வினை என உறுதி செய்யப்பட்டது.',
+renderSim: function() {
+return '🧪🌡️' +
+'ஆரம்ப வெப்பநிலை: 28°C';
+},
+controls: 'மாதிரி உப்பைத் தேர்ந்தெடுக்கவும்:' +
+'' +
+'மாதிரி A (சோடியம் ஹைட்ராக்சைடு / சுட்ட சுண்ணாம்பு)' +
+'மாதிரி B (அம்மோனியம் குளோரைடு / குளுக்கோஸ்)' +
+'',
+init: function() { calcExp4(); }
+},
+{
+id: 5,
+cat: 'chemistry',
+catName: 'வேதியியல்',
+title: '5. உப்பின் கரைதிறனைக் கண்டறிதல்',
+aim: 'அறை வெப்பநிலையில் 100 கிராம் நீரில் கொடுக்கப்பட்ட உப்பின் கரைதிறனைக் கண்டறிதல்.',
+conclusion: 'முடிவு: கரைதிறன் = (கரைபொருளின் நிறை / கரைப்பானின் நிறை) × 100 சூத்திரம் மூலம் கணக்கிடப்பட்டது.',
+renderSim: function() {
+return '🥛🧂' +
+'தெவிட்டிய கரைசல் தயாரிப்பு';
+},
+controls: 'கரைந்த உப்பின் நிறை: 36 g (100 g நீரில்)' +
+'',
+init: function() { calcExp5(); }
+},
+{
+id: 6,
+cat: 'chemistry',
+catName: 'வேதியியல்',
+title: '6. உப்பின் நீரேற்றத்தினைக் கண்டறிதல்',
+aim: 'வெப்பப்படுத்தும் போது ஏற்படும் நிற மாற்றத்தைக் கொண்டு உப்பு நீரேற்றப்பட்டதா அல்லது நீரற்றதா எனக் கண்டறிதல்.',
+conclusion: 'முடிவு: நீல நிற தாமிர சல்பேட் வெப்பப்படுத்தும் போது வெண்மையாக மாறி நீர் துளிகளை வெளியிடுவதால் இது நீரேற்றப்பட்ட உப்பு ஆகும்.',
+renderSim: function() {
+return 'CuSO₄·5H₂O' +
+'நிலை: நீல நிற படிகம் (நீரேற்றப்பட்டது)';
+},
+controls: 'சோதனை நிலை:' +
+'' +
+'1. சாதாரண நிலை (வெப்பப்படுத்துவதற்கு முன்)' +
+'2. நன்கு வெப்பப்படுத்திய பின்' +
+'3. குளிர்ந்த பின் சில துளி நீர் சேர்த்தல்' +
+'',
+init: function() { calcExp6(); }
+},
+{
+id: 7,
+cat: 'chemistry',
+catName: 'வேதியியல்',
+title: '7. அமிலம் அல்லது காரம் கண்டறிதல்',
+aim: 'கொடுக்கப்பட்ட கரைசல் அமிலமா அல்லது காரமா என நிறங்காட்டிகள் மற்றும் சோடியம் கார்பனேட் மூலம் கண்டறிதல்.',
+conclusion: 'முடிவு: நீல லிட்மஸ் சிவப்பாக மாறி, நுரைத்துப் பொங்குதலுடன் CO₂ வாயு வெளியேறினால் அது அமிலம் ஆகும்.',
+renderSim: function() {
+return '🧫🔴' +
+'சோதனைக் கரைசல் தயார்';
+},
+controls: 'கரைசலைத் தேர்ந்தெடுக்கவும்:' +
+'' +
+'மாதிரி X (நீர்த்த ஹைட்ரோகுளோரிக் அமிலம்)' +
+'மாதிரி Y (சோடியம் ஹைட்ராக்சைடு காரம்)' +
+'',
+init: function() { calcExp7(); }
+},
+{
+id: 8,
+cat: 'botany',
+catName: 'தாவரவியல்',
+title: '8. ஒளிச்சேர்க்கை - சோதனைக் குழாய் மற்றும் புனல் பரிசோதனை',
+aim: 'ஒளிச்சேர்க்கையின் போது ஆக்சிஜன் (O₂) வாயு வெளியேறுகிறது என்பதை நிரூபித்தல்.',
+conclusion: 'முடிவு: சூரிய ஒளியின் அளவு அதிகரிக்கும் போது ஹைட்ரில்லா தாவரத்திலிருந்து ஆக்சிஜன் வாயு குமிழ்கள் வேகமாக வெளியேறுகின்றன.',
+renderSim: function() {
+return '☀️ ➔ 🌿🫧🫧' +
+'வெளியேறும் O₂ குமிழ்கள்: 21 / நிமிடம்';
+},
+controls: 'சூரிய ஒளிச் செறிவு: 60%' +
+'',
+init: function() { calcExp8(); }
+},
+{
+id: 9,
+cat: 'botany',
+catName: 'தாவரவியல்',
+title: '9. மலரின் பாகங்கள் (செம்பருத்தி)',
+aim: 'கொடுக்கப்பட்ட மலரைப் பிரித்து புல்லி வட்டம், அல்லி வட்டம், மகரந்தத்தாள் வட்டம், சூலக வட்டம் ஆகியவற்றை அடையாளம் காணுதல்.',
+conclusion: 'முடிவு: மலரின் நான்கு முக்கிய வட்டங்களும் அவற்றின் பணிகளும் கண்டறியப்பட்டன.',
+renderSim: function() {
+return '🌺' +
+'புல்லி வட்டம் (Calyx): மொட்டு நிலையில் மலரைப் பாதுகாக்கிறது.';
+},
+controls: 'மலரின் பாகத்தைத் தேர்ந்தெடுக்கவும்:' +
+'' +
+'1. புல்லி வட்டம் (Calyx)' +
+'2. அல்லி வட்டம் (Corolla)' +
+'3. மகரந்தத்தாள் வட்டம் (Androecium)' +
+'4. சூலக வட்டம் (Gynoecium)' +
+'',
+init: function() { calcExp9(); }
+},
+{
+id: 10,
+cat: 'botany',
+catName: 'தாவரவியல்',
+title: '10. ஓங்குதன்மை விதி (மெண்டலின் ஒருபண்புக் கலப்பு)',
+aim: 'நிறமுள்ள மணிகள் மூலம் மெண்டலின் ஒருபண்புக் கலப்பு புறத்தோற்ற விகிதம் (3:1) மற்றும் ஜீனாக்க விகிதத்தை (1:2:1) சரிபார்த்தல்.',
+conclusion: 'முடிவு: F₂ தலைமுறையில் புறத்தோற்ற விகிதம் 3:1 (நெட்டை : குட்டை) என நிரூபிக்கப்பட்டது.',
+renderSim: function() {
+return '' +
+'TT (நெட்டை)' +
+'Tt (நெட்டை)' +
+'Tt (நெட்டை)' +
+'tt (குட்டை)' +
+'';
+},
+controls: 'கலப்பு தலைமுறை:' +
+'' +
+'F₁ தலைமுறை (TT × tt)' +
+'F₂ தலைமுறை (Tt × Tt)' +
+'',
+init: function() { calcExp10(); }
+},
+{
+id: 11,
+cat: 'botany',
+catName: 'தாவரவியல்',
+title: '11. இருவித்திலைத் தாவரத் தண்டு மற்றும் வேரின் குறுக்குவெட்டுத் தோற்றம்',
+aim: 'நுண்ணோக்கி நழுவத்தின் மூலம் இருவித்திலைத் தாவரத் தண்டு மற்றும் வேரின் உள்ளமைப்பை அடையாளம் காணுதல்.',
+conclusion: 'முடிவு: வாஸ்குலார் கற்றைகளின் அமைப்பைக் கொண்டு தண்டு மற்றும் வேர் வேறுபடுத்தி அறியப்பட்டது.',
+renderSim: function() {
+return '🔬🌱' +
+'இருவித்திலைத் தண்டு: வாஸ்குலார் கற்றைகள் வளைய வடிவில் அமைந்துள்ளன.';
+},
+controls: 'நுண்ணோக்கி நழுவம்:' +
+'' +
+'இருவித்திலைத் தாவரத் தண்டு (Dicot Stem)' +
+'இருவித்திலைத் தாவர வேர் (Dicot Root)' +
+'',
+init: function() { calcExp11(); }
+},
+{
+id: 12,
+cat: 'zoology',
+catName: 'விலங்கியல்',
+title: '12. மனித இதயம் மற்றும் மனித மூளை மாதிரிகள்',
+aim: 'மனித இதயம் மற்றும் மனித மூளையின் மாதிரிகளை உற்றுநோக்கி அவற்றின் பாகங்களை அடையாளம் காணுதல்.',
+conclusion: 'முடிவு: மனித இதயத்தின் நான்கு அறைகள் மற்றும் மூளையின் முக்கியப் பாகங்கள் அடையாளம் காணப்பட்டன.',
+renderSim: function() {
+return '🫀' +
+'மனித இதயம்: 4 அறைகள் (வலது/இடது ஆரிக்கிள்கள் மற்றும் வென்ட்ரிக்கிள்கள்).';
+},
+controls: 'மாதிரியைத் தேர்ந்தெடுக்கவும்:' +
+'' +
+'மனித இதய மாதிரி' +
+'மனித மூளை மாதிரி' +
+'',
+init: function() { calcExp12(); }
+},
+{
+id: 13,
+cat: 'zoology',
+catName: 'விலங்கியல்',
+title: '13. இரத்த அணுக்களை அடையாளம் காணுதல்',
+aim: 'நுண்ணோக்கி நழுவத்தின் மூலம் இரத்தச் சிவப்பணுக்கள் (RBC), இரத்த வெள்ளையணுக்கள் (WBC) மற்றும் இரத்தத் தட்டுகளை அடையாளம் காணுதல்.',
+conclusion: 'முடிவு: உட்கரு இல்லாத இருபுறமும் குழிந்த RBC மற்றும் உட்கரு கொண்ட WBC அடையாளம் காணப்பட்டன.',
+renderSim: function() {
+return '🩸🔬' +
+'இரத்தச் சிவப்பணுக்கள் (RBC): ஹீமோகுளோபின் கொண்டு ஆக்சிஜனைக் கடத்துகிறது.';
+},
+controls: 'இரத்த அணு வகை:' +
+'' +
+'இரத்தச் சிவப்பணுக்கள் (RBC)' +
+'இரத்த வெள்ளையணுக்கள் (WBC)' +
+'இரத்தத் தட்டுகள் (Platelets)' +
+'',
+init: function() { calcExp13(); }
+},
+{
+id: 14,
+cat: 'zoology',
+catName: 'விலங்கியல்',
+title: '14. நாளமில்லாச் சுரப்பிகளை அடையாளம் காணுதல்',
+aim: 'மனித உடலில் உள்ள நாளமில்லாச் சுரப்பிகளின் அமைவிடம், சுரக்கும் ஹார்மோன்கள் மற்றும் பணிகளை அடையாளம் காணுதல்.',
+conclusion: 'முடிவு: பிட்யூட்டரி, தைராய்டு, கணையம் மற்றும் அட்ரீனல் சுரப்பிகளின் பணிகள் கண்டறியப்பட்டன.',
+renderSim: function() {
+return '🧍‍♂️✨' +
+'தைராய்டு சுரப்பி: கழுத்துப் பகுதியில் உள்ளது; தைராக்சின் ஹார்மோனைச் சுரக்கிறது.';
+},
+controls: 'நாளமில்லாச் சுரப்பி:' +
+'' +
+'தைராய்டு சுரப்பி (Thyroid)' +
+'பிட்யூட்டரி சுரப்பி (Pituitary)' +
+'கணையம் - லாங்கர்ஹான் திட்டுகள்' +
+'அட்ரீனல் சுரப்பி (Adrenal)' +
+'',
+init: function() { calcExp14(); }
 }
 ];
-let completedIds = JSON.parse(localStorage.getItem('palavadi_lab_done') || '[]');
-let activeFilter = 'all';
-let currentExpId = null;
+var completedIds = [];
+try {
+completedIds = JSON.parse(localStorage.getItem('palavadi_lab_done') || '[]');
+} catch (e) {
+completedIds = [];
+}
+var activeFilter = 'all';
+var currentExpId = null;
 function updateProgressUI() {
-const count = completedIds.length;
-const pct = Math.round((count / experiments.length) * 100);
+var count = completedIds.length;
+var pct = Math.round((count / experiments.length) * 100);
 document.getElementById('progressFill').style.width = pct + '%';
-document.getElementById('progressLabel').textContent = நிறைவு செய்த செய்முறைகள்: ${count} / ${experiments.length} (${pct}%);
-document.getElementById('certCount').textContent = ${count} / ${experiments.length};
+document.getElementById('progressLabel').textContent = 'நிறைவு செய்த செய்முறைகள்: ' + count + ' / ' + experiments.length + ' (' + pct + '%)';
+document.getElementById('certCount').textContent = count + ' / ' + experiments.length;
 }
 function renderGrid() {
-const grid = document.getElementById('expGrid');
+var grid = document.getElementById('expGrid');
 grid.innerHTML = '';
-const filtered = activeFilter === 'all'
+var filtered = activeFilter === 'all'
 ? experiments
-: experiments.filter(e => e.cat === activeFilter);
-filtered.forEach(exp => {
-const isDone = completedIds.includes(exp.id);
-const tagClass = exp.cat === 'chemistry' ? 'chem' : exp.cat === 'botany' ? 'bot' : exp.cat === 'zoology' ? 'zoo' : '';
-const card = document.createElement('div');
+: experiments.filter(function(e) { return e.cat === activeFilter; });
+filtered.forEach(function(exp) {
+var isDone = completedIds.indexOf(exp.id) !== -1;
+var tagClass = exp.cat === 'chemistry' ? 'chem' : exp.cat === 'botany' ? 'bot' : exp.cat === 'zoology' ? 'zoo' : '';
+var card = document.createElement('div');
 card.className = 'exp-card' + (isDone ? ' completed' : '');
-card.innerHTML = <div> <div class="card-top"> <span class="subject-tag ${tagClass}">${exp.catName}</span> <span class="status-badge">${isDone ? '✅ நிறைவு' : '⏳ நிலுவை'}</span> </div> <div class="exp-title">${exp.title}</div> <div class="exp-aim">${exp.aim}</div> </div> <button class="open-exp-btn" onclick="openExperiment(${exp.id})">செய்முறையைத் தொடங்கு →</button>;
+card.innerHTML =
+'' +
+'' +
+'' + exp.catName + '' +
+'' + (isDone ? '✅ நிறைவு' : '⏳ நிலுவை') + '' +
+'' +
+'' + exp.title + '' +
+'' + exp.aim + '' +
+'' +
+'செய்முறையைத் தொடங்கு →';
 grid.appendChild(card);
 });
 }
-document.querySelectorAll('.pill-btn').forEach(btn => {
-btn.addEventListener('click', () => {
-document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+document.querySelectorAll('.pill-btn').forEach(function(btn) {
+btn.addEventListener('click', function() {
+document.querySelectorAll('.pill-btn').forEach(function(b) { b.classList.remove('active'); });
 btn.classList.add('active');
-activeFilter = btn.dataset.cat;
+activeFilter = btn.getAttribute('data-cat');
 closeWorkspace();
 renderGrid();
 });
 });
 function openExperiment(id) {
-const exp = experiments.find(e => e.id === id);
+var exp = experiments.find(function(e) { return e.id === id; });
 if (!exp) return;
 currentExpId = id;
 document.getElementById('expGrid').style.display = 'none';
-const ws = document.getElementById('workspace');
+var ws = document.getElementById('workspace');
 ws.classList.add('active');
 document.getElementById('wsTag').textContent = exp.catName;
 document.getElementById('wsTitle').textContent = exp.title;
-document.getElementById('wsAim').innerHTML = <strong>நோக்கம்:</strong> ${exp.aim};
+document.getElementById('wsAim').innerHTML = 'நோக்கம்: ' + exp.aim;
 document.getElementById('wsConclusion').textContent = exp.conclusion;
 document.getElementById('simCanvas').innerHTML = exp.renderSim();
 document.getElementById('simControls').innerHTML = exp.controls;
-const isDone = completedIds.includes(id);
-const doneBtn = document.getElementById('markDoneBtn');
+var isDone = completedIds.indexOf(id) !== -1;
+var doneBtn = document.getElementById('markDoneBtn');
 doneBtn.textContent = isDone
 ? '✅ நிறைவு செய்யப்பட்டது (மீண்டும் பதிவு செய்ய அழுத்தவும்)'
 : '✅ இந்தச் செய்முறையை நிறைவு செய்ததாகப் பதிவு செய்';
@@ -713,61 +853,74 @@ currentExpId = null;
 }
 function markCurrentCompleted() {
 if (!currentExpId) return;
-if (!completedIds.includes(currentExpId)) {
+if (completedIds.indexOf(currentExpId) === -1) {
 completedIds.push(currentExpId);
+try {
 localStorage.setItem('palavadi_lab_done', JSON.stringify(completedIds));
+} catch (e) {}
 updateProgressUI();
 renderGrid();
 }
 document.getElementById('markDoneBtn').textContent = '✅ வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!';
 }
-/* Calculations for all 14 Experiments */
 function calcExp1() {
-const w1 = +document.getElementById('w1In').value;
-const d1 = +document.getElementById('d1In').value;
-const d2 = +document.getElementById('d2In').value;
+var w1 = Number(document.getElementById('w1In').value);
+var d1 = Number(document.getElementById('d1In').value);
+var d2 = Number(document.getElementById('d2In').value);
 document.getElementById('w1Val').textContent = w1;
 document.getElementById('d1Val').textContent = d1;
 document.getElementById('d2Val').textContent = d2;
-const w2 = ((w1 * d1) / d2).toFixed(1);
-document.getElementById('wsCalculation').innerHTML = <strong>கணக்கீடு:</strong><br> W₂ = (W₁ × d₁) / d₂ = (${w1} × ${d1}) / ${d2} = <strong>${w2} g</strong>;
+var w2 = ((w1 * d1) / d2).toFixed(1);
+document.getElementById('wsCalculation').innerHTML =
+'கணக்கீடு:
+W₂ = (W₁ × d₁) / d₂ = (' + w1 + ' × ' + d1 + ') / ' + d2 + ' = ' + w2 + ' g';
 }
 function calcExp2() {
-const u = +document.getElementById('uIn').value;
-const v = +document.getElementById('vIn').value;
+var u = Number(document.getElementById('uIn').value);
+var v = Number(document.getElementById('vIn').value);
 document.getElementById('uVal').textContent = u;
 document.getElementById('vVal').textContent = v;
-const f = ((u * v) / (u + v)).toFixed(2);
-document.getElementById('wsCalculation').innerHTML = <strong>கணக்கீடு:</strong><br> f = uv / (u + v) = (${u} × ${v}) / (${u} + ${v}) = <strong>${f} cm</strong>;
+var f = ((u * v) / (u + v)).toFixed(2);
+document.getElementById('wsCalculation').innerHTML =
+'கணக்கீடு:
+f = uv / (u + v) = (' + u + ' × ' + v + ') / (' + u + ' + ' + v + ') = ' + f + ' cm';
 }
 function calcExp3() {
-const V = +document.getElementById('voltIn').value;
-const I = +document.getElementById('ampIn').value;
+var V = Number(document.getElementById('voltIn').value);
+var I = Number(document.getElementById('ampIn').value);
 document.getElementById('voltVal').textContent = V.toFixed(1);
 document.getElementById('ampVal').textContent = I.toFixed(1);
-const R = (V / I).toFixed(2);
-const rho = (R * 3.14 * 0.00025 * 0.00025 / 1.0).toExponential(2);
-document.getElementById('wsCalculation').innerHTML = <strong>கணக்கீடு (L = 1m, r = 0.25mm):</strong><br> மின்தடை (R) = V / I = ${V} / ${I} = <strong>${R} Ω</strong><br> மின்தடை எண் (ρ) = <strong>${rho} Ω m</strong>;
+var R = (V / I).toFixed(2);
+var rho = (R * 3.14 * 0.00025 * 0.00025 / 1.0).toExponential(2);
+document.getElementById('wsCalculation').innerHTML =
+'கணக்கீடு (L = 1m, r = 0.25mm):
+மின்தடை (R) = V / I = ' + V + ' / ' + I + ' = ' + R + ' Ω
+' +
+'மின்தடை எண் (ρ) = ' + rho + ' Ω m';
 }
 function calcExp4() {
-const val = document.getElementById('saltHeatSelect').value;
+var val = document.getElementById('saltHeatSelect').value;
 if (val === 'exo') {
 document.getElementById('tempDisplay').textContent = 'வெப்பநிலை உயர்வு: 28°C ➔ 44°C 🔥';
-document.getElementById('wsCalculation').innerHTML = <strong>உற்றுநோக்கல்:</strong> வெப்பம் வெளியிடப்படுகிறது. எனவே இது <strong>வெப்ப உமிழ் வினை (Exothermic)</strong>.;
+document.getElementById('wsCalculation').innerHTML =
+'உற்றுநோக்கல்: வெப்பம் வெளியிடப்படுகிறது. எனவே இது வெப்ப உமிழ் வினை (Exothermic).';
 } else {
 document.getElementById('tempDisplay').textContent = 'வெப்பநிலை குறைவு: 28°C ➔ 16°C ❄️';
-document.getElementById('wsCalculation').innerHTML = <strong>உற்றுநோக்கல்:</strong> வெப்பம் உறிஞ்சப்படுகிறது. எனவே இது <strong>வெப்ப கொள்வினை (Endothermic)</strong>.;
+document.getElementById('wsCalculation').innerHTML =
+'உற்றுநோக்கல்: வெப்பம் உறிஞ்சப்படுகிறது. எனவே இது வெப்ப கொள்வினை (Endothermic).';
 }
 }
 function calcExp5() {
-const m = +document.getElementById('soluteIn').value;
+var m = Number(document.getElementById('soluteIn').value);
 document.getElementById('soluteVal').textContent = m;
-document.getElementById('wsCalculation').innerHTML = <strong>கணக்கீடு:</strong><br> கரைதிறன் = (${m} / 100) × 100 = <strong>${m} g / 100 g நீர்</strong>;
+document.getElementById('wsCalculation').innerHTML =
+'கணக்கீடு:
+கரைதிறன் = (' + m + ' / 100) × 100 = ' + m + ' g / 100 g நீர்';
 }
 function calcExp6() {
-const step = document.getElementById('hydrateStep').value;
-const box = document.getElementById('crystalBox');
-const st = document.getElementById('crystalState');
+var step = document.getElementById('hydrateStep').value;
+var box = document.getElementById('crystalBox');
+var st = document.getElementById('crystalState');
 if (step === 'initial') {
 box.style.background = '#2563eb';
 box.style.color = '#fff';
@@ -789,7 +942,7 @@ document.getElementById('wsCalculation').innerHTML = 'உற்றுநோக�
 }
 }
 function calcExp7() {
-const val = document.getElementById('abSelect').value;
+var val = document.getElementById('abSelect').value;
 if (val === 'acid') {
 document.getElementById('acidBaseMsg').textContent = 'நீல லிட்மஸ் ➔ சிவப்பு | Na₂CO₃ உடன் நுரைத்துப் பொங்குதல்';
 document.getElementById('wsCalculation').innerHTML = 'முடிவு: கொடுக்கப்பட்ட மாதிரி அமிலம் (Acid) ஆகும்.';
@@ -799,33 +952,36 @@ document.getElementById('wsCalculation').innerHTML = 'முடிவு: கொ
 }
 }
 function calcExp8() {
-const l = +document.getElementById('lightIn').value;
+var l = Number(document.getElementById('lightIn').value);
 document.getElementById('lightVal').textContent = l;
-const bubbles = Math.round(l * 0.35);
-document.getElementById('bubbleRate').textContent = வெளியேறும் O₂ குமிழ்கள்: ${bubbles} / நிமிடம்;
-document.getElementById('wsCalculation').innerHTML = <strong>உற்றுநோக்கல்:</strong> ${l}% ஒளிச் செறிவில் நிமிடத்திற்கு <strong>${bubbles} ஆக்சிஜன் குமிழ்கள்</strong> சேகரிக்கப்பட்டன.;
+var bubbles = Math.round(l * 0.35);
+document.getElementById('bubbleRate').textContent = 'வெளியேறும் O₂ குமிழ்கள்: ' + bubbles + ' / நிமிடம்';
+document.getElementById('wsCalculation').innerHTML =
+'உற்றுநோக்கல்: ' + l + '% ஒளிச் செறிவில் நிமிடத்திற்கு ' + bubbles + ' ஆக்சிஜன் குமிழ்கள் சேகரிக்கப்பட்டன.';
 }
 function calcExp9() {
-const p = document.getElementById('flowerSelect').value;
-const map = {
+var p = document.getElementById('flowerSelect').value;
+var map = {
 calyx: 'புல்லி வட்டம் (Calyx): பச்சை நிறமானது; மொட்டு நிலையில் மலரைப் பாதுகாக்கிறது.',
 corolla: 'அல்லி வட்டம் (Corolla): பிரகாசமான வண்ணம் கொண்டது; மகரந்தச் சேர்க்கைக்கு பூச்சிகளை ஈர்க்கிறது.',
 androecium: 'மகரந்தத்தாள் வட்டம் (Androecium): ஆண் இனப்பெருக்க உறுப்பு; மகரந்தத் தூள்களை உற்பத்தி செய்கிறது.',
 gynoecium: 'சூலக வட்டம் (Gynoecium): பெண் இனப்பெருக்க உறுப்பு; சூலகம், சூல்தண்டு, சூல்முடி கொண்டது.'
 };
 document.getElementById('flowerPartInfo').textContent = map[p];
-document.getElementById('wsCalculation').innerHTML = <strong>பாகம் விளக்கம்:</strong> ${map[p]};
+document.getElementById('wsCalculation').innerHTML = 'பாகம் விளக்கம்: ' + map[p];
 }
 function calcExp10() {
-const g = document.getElementById('mendelSelect').value;
+var g = document.getElementById('mendelSelect').value;
 if (g === 'f1') {
-document.getElementById('wsCalculation').innerHTML = 'F₁ தலைமுறை: அனைத்துத் தாவரங்களும் நெட்டைத் தன்மை (Tt) கொண்டவை (100% ஓங்கு பண்பு).';
+document.getElementById('wsCalculation').innerHTML =
+'F₁ தலைமுறை: அனைத்துத் தாவரங்களும் நெட்டைத் தன்மை (Tt) கொண்டவை (100% ஓங்கு பண்பு).';
 } else {
-document.getElementById('wsCalculation').innerHTML = 'F₂ தலைமுறை: புறத்தோற்ற விகிதம் = 3 : 1 (3 நெட்டை : 1 குட்டை) | ஜீனாக்க விகிதம் = 1 : 2 : 1 (TT : Tt : tt).';
+document.getElementById('wsCalculation').innerHTML =
+'F₂ தலைமுறை: புறத்தோற்ற விகிதம் = 3 : 1 (3 நெட்டை : 1 குட்டை) | ஜீனாக்க விகிதம் = 1 : 2 : 1 (TT : Tt : tt).';
 }
 }
 function calcExp11() {
-const t = document.getElementById('tsSelect').value;
+var t = document.getElementById('tsSelect').value;
 if (t === 'stem') {
 document.getElementById('tsViewInfo').textContent = 'இருவித்திலைத் தண்டு: வாஸ்குலார் கற்றைகள் வளைய வடிவில், திறந்தவை, உள்நோக்கிய சைலம் கொண்டவை.';
 document.getElementById('wsCalculation').innerHTML = 'அடையாளம்: கேம்பியம் காணப்படுகிறது; பித் பகுதி தெளிவாக உள்ளது.';
@@ -835,7 +991,7 @@ document.getElementById('wsCalculation').innerHTML = 'அடையாளம்: 
 }
 }
 function calcExp12() {
-const o = document.getElementById('organSelect').value;
+var o = document.getElementById('organSelect').value;
 if (o === 'heart') {
 document.getElementById('organEmoji').textContent = '🫀';
 document.getElementById('organText').textContent = 'மனித இதயம்: 4 அறைகள் கொண்டது; பெரிகார்டியம் உறையால் சூழப்பட்டுள்ளது.';
@@ -847,49 +1003,48 @@ document.getElementById('wsCalculation').innerHTML = 'உறைகள்: டி
 }
 }
 function calcExp13() {
-const b = document.getElementById('bloodSelect').value;
-const map = {
+var b = document.getElementById('bloodSelect').value;
+var map = {
 rbc: 'இரத்தச் சிவப்பணுக்கள் (RBC): வட்ட வடிவமானவை, இருபுறமும் குழிந்தவை, முதிர்ந்த நிலையில் உட்கரு இல்லை. ஆக்சிஜனைக் கடத்துகின்றன.',
 wbc: 'இரத்த வெள்ளையணுக்கள் (WBC): நிறமற்றவை, தெளிவான உட்கரு கொண்டவை. நோய் எதிர்ப்பு சக்தியை அளிக்கின்றன.',
 platelets: 'இரத்தத் தட்டுகள் (Platelets): மிகச் சிறியவை, உட்கரு அற்றவை. இரத்தம் உறைதலுக்கு உதவுகின்றன.'
 };
 document.getElementById('bloodInfo').textContent = map[b];
-document.getElementById('wsCalculation').innerHTML = <strong>பண்பு &amp; பணி:</strong> ${map[b]};
+document.getElementById('wsCalculation').innerHTML = 'பண்பு & பணி: ' + map[b];
 }
 function calcExp14() {
-const g = document.getElementById('glandSelect').value;
-const map = {
+var g = document.getElementById('glandSelect').value;
+var map = {
 thyroid: 'தைராய்டு சுரப்பி: கழுத்துப் பகுதியில் மூச்சுக்குழலின் இருபுறமும் உள்ளது. ஹார்மோன்: தைராக்சின் (ஆளுமை ஹார்மோன்).',
 pituitary: 'பிட்யூட்டரி சுரப்பி: மூளையின் அடிப்பகுதியில் உள்ளது. தலைமைச் சுரப்பி என அழைக்கப்படுகிறது.',
 pancreas: 'கணையம் (லாங்கர்ஹான் திட்டுகள்): இரைப்பைக்குக் கீழே உள்ளது. இன்சுலின் மற்றும் குளுக்கோகான் ஹார்மோன்களைச் சுரக்கிறது.',
 adrenal: 'அட்ரீனல் சுரப்பி: சிறுநீரகங்களின் மேல் பகுதியில் உள்ளது. அட்ரீனலின் (அவசரகால ஹார்மோன்) சுரக்கிறது.'
 };
 document.getElementById('glandInfo').textContent = map[g];
-document.getElementById('wsCalculation').innerHTML = <strong>அமைவிடம் &amp; ஹார்மோன்:</strong> ${map[g]};
+document.getElementById('wsCalculation').innerHTML = 'அமைவிடம் & ஹார்மோன்: ' + map[g];
 }
-/* Modals & Utilities */
 function openProgressModal() {
-const list = document.getElementById('progressList');
+var list = document.getElementById('progressList');
 list.innerHTML = '';
 document.getElementById('modalProgressSummary').textContent =
-மொத்த முன்னேற்றம்: ${completedIds.length} / ${experiments.length} செய்முறைகள் நிறைவு;
-experiments.forEach(e => {
-const done = completedIds.includes(e.id);
-const li = document.createElement('li');
+'மொத்த முன்னேற்றம்: ' + completedIds.length + ' / ' + experiments.length + ' செய்முறைகள் நிறைவு';
+experiments.forEach(function(e) {
+var done = completedIds.indexOf(e.id) !== -1;
+var li = document.createElement('li');
 li.style.padding = '6px 0';
 li.style.borderBottom = '1px solid #e2e8f0';
-li.innerHTML = ${done ? '✅' : '⬜'} <strong>${e.title}</strong> (${e.catName});
+li.innerHTML = (done ? '✅ ' : '⬜ ') + '' + e.title + ' (' + e.catName + ')';
 list.appendChild(li);
 });
 document.getElementById('progressModal').classList.add('open');
 }
 function openCertModal() {
 document.getElementById('certDate').textContent = new Date().toLocaleDateString('ta-IN');
-document.getElementById('certCount').textContent = ${completedIds.length} / ${experiments.length};
+document.getElementById('certCount').textContent = completedIds.length + ' / ' + experiments.length;
 document.getElementById('certModal').classList.add('open');
 }
 function updateCertName() {
-const val = document.getElementById('studentNameInput').value.trim();
+var val = document.getElementById('studentNameInput').value.trim();
 document.getElementById('certStudentName').textContent = val || '[மாணவர் பெயர்]';
 }
 function closeModal(id) {
@@ -897,11 +1052,10 @@ document.getElementById(id).classList.remove('open');
 }
 function toggleFullScreen() {
 if (!document.fullscreenElement) {
-document.documentElement.requestFullscreen().catch(() => {});
+document.documentElement.requestFullscreen().catch(function() {});
 } else {
-document.exitFullscreen().catch(() => {});
+document.exitFullscreen().catch(function() {});
 }
 }
-// Initialize
 updateProgressUI();
 renderGrid();
